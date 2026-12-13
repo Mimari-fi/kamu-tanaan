@@ -1,0 +1,158 @@
+/* ===== Kamu tänään – omat tyylit =====
+   Bootstrap hoitaa asettelun. Tässä vain oma värimaailma ja fontti. */
+
+/* ===== Fontti: Nunito omasta reposta (SIL OFL, fonts/OFL-Nunito.txt) ===== */
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/nunito-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/nunito-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Nunito";
+  src: url("../fonts/nunito-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
+/* ===== Väripaletti "Terrakotta" (kontrastit tarkistettu, vähintään 4.5:1) ===== */
+:root {
+  --brand-900: #3b1f14;   /* navi ja footer */
+  --brand-700: #a63d22;   /* napit ja linkit, valkoisella 6.3:1 */
+  --brand-800: #8f3119;   /* hover */
+  --brand-100: #fbeee6;   /* vaalea korostus */
+  --paper: #fffaf5;       /* sivun tausta */
+  --ink: #2b211c;         /* leipäteksti */
+
+  --bs-body-bg: var(--paper);
+  --bs-body-color: var(--ink);
+  --bs-body-font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bs-primary: var(--brand-700);
+  --bs-primary-rgb: 166, 61, 34;
+  --bs-link-color: var(--brand-700);
+  --bs-link-color-rgb: 166, 61, 34;
+  --bs-link-hover-color: var(--brand-800);
+  --bs-link-hover-color-rgb: 143, 49, 25;
+  --bs-secondary-color: #5c534e;
+  --bs-focus-ring-color: rgba(166, 61, 34, 0.35);
+}
+
+/* Navi tumman ruskeaksi (pohjassa bg-dark) */
+.navbar-brand-dark {
+  background-color: var(--brand-900);
+}
+.navbar-brand {
+  font-weight: 800;
+}
+
+/* Korttien tausta valkoiseksi, jotta ne erottuvat sivun taustasta */
+.card {
+  --bs-card-bg: #fff;
+}
+
+/* Napit omilla väreillä (Bootstrapin napit ovat oletuksena sinisiä) */
+.btn-primary {
+  --bs-btn-bg: var(--brand-700);
+  --bs-btn-border-color: var(--brand-700);
+  --bs-btn-hover-bg: var(--brand-800);
+  --bs-btn-hover-border-color: var(--brand-800);
+  --bs-btn-active-bg: var(--brand-900);
+  --bs-btn-active-border-color: var(--brand-900);
+  --bs-btn-focus-shadow-rgb: 166, 61, 34;
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--brand-700);
+  --bs-btn-border-color: var(--brand-700);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--brand-700);
+  --bs-btn-hover-border-color: var(--brand-700);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--brand-700);
+  --bs-btn-active-border-color: var(--brand-700);
+  --bs-btn-focus-shadow-rgb: 166, 61, 34;
+}
+.btn-link {
+  --bs-btn-color: var(--brand-700);
+  --bs-btn-hover-color: var(--brand-800);
+}
+
+/* Välilehdet */
+.nav-tabs .nav-link {
+  color: var(--brand-700);
+}
+.nav-tabs .nav-link.active {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Tilakortti ja hinta-callout (pohjassa bg-secondary) */
+.status-card {
+  border-left: 6px solid var(--brand-700);
+}
+.callout-card {
+  --bs-card-bg: var(--brand-100);
+  border: 0;
+  font-weight: 700;
+}
+
+/* Auki/Kiinni-merkki: väri JA teksti, joten tieto ei ole pelkän värin varassa */
+.status-badge {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border-radius: 2rem;
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+.status-open {
+  background-color: #e6f4ea;
+  color: #1e6b3a;
+}
+.status-closed {
+  background-color: #fde8e8;
+  color: #8a1c1c;
+}
+
+/* Ruokavaliomerkinnät */
+.diet-badge {
+  background-color: var(--brand-100);
+  color: var(--brand-800);
+  font-weight: 700;
+}
+.meal-name {
+  color: var(--brand-800);
+  letter-spacing: 0.03em;
+}
+
+/* Sääkuvakkeet taustaa vasten, jotta valkoiset pilvet erottuvat */
+.weather-icon {
+  background-color: var(--brand-100);
+  border-radius: 50%;
+}
+.forecast-time {
+  min-width: 4.5rem;
+}
+
+/* Ankkurilinkit: tarttuva navi ei peitä osion otsikkoa */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Footer (pohjassa bg-dark) */
+.site-footer {
+  background-color: var(--brand-900);
+  color: #f3e7e0;
+}
+.site-footer a {
+  color: #fff;
+}
+
+/* Ohituslinkin kohde ilman turhaa fokusreunusta */
+main:focus {
+  outline: none;
+}
