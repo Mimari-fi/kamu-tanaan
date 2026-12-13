@@ -138,7 +138,8 @@ function renderStatus(holidays) {
       warnings.push("Tälle päivälle on julkaistu ruokalista, vaikka ravintolan pitäisi olla kiinni. Aukioloaika on voinut muuttua.");
     }
   }
-  if (holiday && !status.hours.poikkeus) {
+  // Varoitetaan vain, jos ravintolan pitäisi normaalisti olla auki (esim. arkipyhä maanantaina)
+  if (holiday && !status.hours.poikkeus && !status.hours.suljettu) {
     warnings.push("Tänään on pyhäpäivä, eikä sille ole merkitty poikkeusaukioloa. Tarkista aukiolo Juvenesin sivulta.");
   }
   if (isStale(hoursData, now, 30)) {

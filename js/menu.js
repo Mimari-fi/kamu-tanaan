@@ -72,7 +72,9 @@ export function calendarUrl(isoDate, option, address, hours) {
   const day = isoDate.replaceAll("-", "");
   const dates = day + "T" + start.replace(":", "") + "00/" + day + "T" + end.replace(":", "") + "00";
 
-  const mainDish = option.items.length > 0 ? option.items[0].name : option.name;
+  // Otsikoksi vaihtoehdon nimi (esim. "Cozy I"). Ensimmäinen ruoka ei aina ole pääruoka,
+  // vaan joskus lisäke, joten ruoat luetellaan tapahtuman kuvauksessa.
+  const title = option.name.charAt(0) + option.name.slice(1).toLowerCase();
   const details = option.items.map(function (item) {
     return "- " + item.name;
   }).join("\n");
@@ -80,7 +82,7 @@ export function calendarUrl(isoDate, option, address, hours) {
   // URLSearchParams koodaa ääkköset ja välilyönnit oikein osoitteeseen
   const params = new URLSearchParams({
     action: "TEMPLATE",
-    text: "Lounas Kamussa: " + mainDish,
+    text: "Lounas Kamussa: " + title,
     dates: dates,
     ctz: "Europe/Helsinki",
     details: details + "\n\nRuokalista: https://juvenes.fi/kamu/",
