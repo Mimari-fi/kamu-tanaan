@@ -118,6 +118,24 @@
   color: #8a1c1c;
 }
 
+/* Varataan tila sisällölle, joka latautuu rajapinnoista myöhemmin.
+   Muuten sivu "hyppii", kun sisältö ilmestyy (Cumulative Layout Shift, PageSpeed). */
+#status {
+  min-height: 6.5rem;
+}
+.callout-card .card-body {
+  min-height: 5.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#lunch {
+  min-height: 24rem;
+}
+#weather {
+  min-height: 22rem;
+}
+
 /* Ruokavaliomerkinnät */
 .diet-badge {
   background-color: var(--brand-100);
